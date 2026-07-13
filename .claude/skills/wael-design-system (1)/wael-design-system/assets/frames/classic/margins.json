@@ -1,0 +1,2 @@
+{ "top": "27mm", "bottom": "33mm", "left": "18mm", "right": "18mm",
+  "_note": "Common margins for EVERY page. Header lives in the top band, footer+page-number in the bottom band, content flows between. Change these once -> whole book reflows." }

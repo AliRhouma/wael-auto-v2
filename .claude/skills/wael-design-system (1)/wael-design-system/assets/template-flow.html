@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     WaelDocuments — BOOK-FLOW starter (many PDFs -> one continuous book)
+     * Default is LTR (French/English). For Arabic, switch the <html> line to:
+         <html lang="ar" dir="rtl">
+       the theme already mirrors layout and swaps to Cairo/Tajawal in RTL.
+     * Colored finish: keep class="flow colored". Monochrome: class="flow mono".
+     * Per-page TOP BAR + FOOTER + PAGE NUMBER are added by scripts/render_flow.py
+       (they read the data-* attributes on <body>). Do NOT hand-place them.
+     * Render with:  python scripts/render_flow.py this-file.html
+     ===================================================================== -->
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>WaelDocuments — Recueil</title>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+    chtml: { fontURL: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2', matchFontHeight: true },
+    startup: { typeset: true }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<style>
+/* ============ base theme (wael-theme.css) ============ */
+/* =====================================================================
+   WAEL DESIGN SYSTEM — canonical theme
+   Copy this <style> inline into each standalone document.
+   - Direction: set <html dir="rtl"> for Arabic, dir="ltr" for FR/EN.
+   - Finish:    add class "colored" to .page for the colored finish.
+                omit it (and the .colored overrides won't apply) for
+                the MONOCHROME (black & white) finish.
+   - Logical properties (border-inline-start, inset-inline-start, etc.)
+     are used so the layout mirrors correctly in RTL and LTR.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  /* neutrals (monochrome finish + shared) */
+  --bg:#fff; --panel:#f7faf8; --hair:#e6e6e9; --hair2:#d6d6db;
+  --fg:#101012; --fg2:#52525b; --fg3:#8a8a93;
+  /* colored palette — remapped from the "Wael Academy" flyer
+     (green→teal→navy gradient, gold + red accents) */
+  --blue:#0f8079;        /* mid teal — primary accent (numbers, callout border) */
+  --blue-dark:#173f6d;   /* deep navy — headings (bottom of the gradient)        */
+  --teal:#1a9e6e;        /* emerald green — sub-letters, footer (top of gradient) */
+  --orange:#c98a00;      /* gold — kickers, points pill, seal (flyer squiggle)    */
+  --red:#de0000;         /* red — graph curves / alert accents                    */
+  --cream:#fbeecb;       /* pale gold                                            */
+  --blue-soft:#edf8f2;   /* pale green-teal callout fill                         */
+  --blue-line:#cbe9dc;   /* pale green-teal hairline                            */
+  --grad:linear-gradient(148deg,#23ac76 0%,#149a76 24%,#0e7d7a 47%,#155f74 68%,#183f6b 100%);
+  /* fonts */
+  --mono:'JetBrains Mono',monospace;
+  --latin:'Sora',sans-serif;          /* FR/EN headings + body */
+  --ar:'Cairo',sans-serif;            /* Arabic headings */
+  --arb:'Tajawal',sans-serif;         /* Arabic body */
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--latin);color:var(--fg);background:#e4e4e7;padding:28px 0;
+     -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+html[dir="rtl"] body{font-family:var(--arb);}
+
+/* ---- fixed A4 page (identical on screen + print => WYSIWYG) ---- */
+.page{width:210mm;height:297mm;background:var(--bg);margin:0 auto 26px;
+      padding:15mm 16mm 18mm;position:relative;overflow:hidden;
+      box-shadow:0 10px 40px rgba(0,0,0,.16);
+      background-image:
+        radial-gradient(ellipse 60% 40% at 50% -8%, rgba(0,0,0,.035), transparent 70%),
+        radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px);
+      background-size:auto, 22px 22px; background-position:center, 0 0;}
+.page > *{position:relative;z-index:1;}
+
+/* ---- faint diagonal brand watermark ---- */
+.wm{position:absolute;inset:-25%;z-index:0;pointer-events:none;display:flex;
+    flex-direction:column;justify-content:space-between;transform:rotate(-30deg);}
+.wm span{font-family:var(--mono);font-weight:700;font-size:33pt;letter-spacing:.14em;
+    color:#000;opacity:.04;white-space:nowrap;text-align:center;}
+:is(.page,.flow).colored .wm span{color:var(--blue);opacity:.045;}
+
+/* ---- interlocking-loops brand mark ---- */
+.loops{width:26px;height:16px;color:var(--fg);flex:0 0 auto;}
+:is(.page,.flow).colored .loops{color:var(--orange);}
+
+/* ---- top bar ---- */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;
+    border-bottom:1px solid var(--hair);font-family:var(--mono);font-size:8pt;
+    letter-spacing:.16em;color:var(--fg3);text-transform:uppercase;}
+.topbar .l{display:flex;align-items:center;gap:9px;color:var(--fg);font-weight:700;}
+.topbar .r{color:var(--fg3);}
+html[dir="rtl"] .topbar{text-transform:none;}
+html[dir="rtl"] .topbar .r{font-family:var(--ar);font-weight:700;color:var(--fg2);font-size:9.5pt;letter-spacing:0;}
+:is(.page,.flow).colored .topbar{border-bottom-color:var(--blue-line);}
+:is(.page,.flow).colored .topbar .l{color:var(--blue-dark);}
+:is(.page,.flow).colored .topbar .r{color:var(--teal);}
+
+/* ---- hero ---- */
+.hero{padding:7mm 0 4mm;border-bottom:1px solid var(--hair);margin-bottom:4mm;position:relative;}
+.hero .kick{font-family:var(--mono);font-size:8.5pt;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--fg3);margin-bottom:7px;}
+.hero h1{font-family:var(--latin);font-size:27pt;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--fg);}
+.hero .grule{width:92px;height:4px;border-radius:4px;background:var(--grad);margin-top:11px;}
+.hero .sub{font-family:var(--mono);font-size:9pt;letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);margin-top:9px;}
+html[dir="rtl"] .hero .kick{font-family:var(--ar);letter-spacing:.12em;text-transform:none;font-weight:700;}
+html[dir="rtl"] .hero h1{font-family:var(--ar);font-weight:900;line-height:1.2;}
+html[dir="rtl"] .hero .sub{font-family:var(--ar);font-weight:600;text-transform:none;letter-spacing:0;}
+:is(.page,.flow).colored .hero{border-bottom-color:var(--blue-line);}
+:is(.page,.flow).colored .hero .kick{color:var(--orange);}
+:is(.page,.flow).colored .hero h1{color:var(--blue-dark);}
+:is(.page,.flow).colored .hero .sub{color:var(--teal);}
+
+/* ---- circular seal (page 1, optional) ---- */
+.seal{position:absolute;top:5mm;width:72px;height:72px;color:var(--fg3);opacity:.82;}
+html[dir="ltr"] .seal{right:0;} html[dir="rtl"] .seal{left:0;}
+:is(.page,.flow).colored .seal{color:var(--blue);}
+
+/* ---- meta key/value strip ---- */
+.meta{display:flex;border:1px solid var(--hair);border-radius:8px;overflow:hidden;margin-bottom:5mm;}
+.meta > div{flex:1;padding:7px 13px;border-inline-start:1px solid var(--hair);}
+.meta > div:first-child{border-inline-start:none;}
+.meta .k{font-family:var(--mono);font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:var(--fg3);}
+.meta .v{font-size:10pt;font-weight:600;margin-top:2px;}
+html[dir="rtl"] .meta .k{font-family:var(--ar);font-weight:700;text-transform:none;letter-spacing:0;color:var(--fg3);}
+html[dir="rtl"] .meta .v{font-family:var(--ar);font-weight:700;}
+:is(.page,.flow).colored .meta{border-color:var(--blue-line);}
+:is(.page,.flow).colored .meta > div{border-inline-start-color:var(--blue-line);}
+:is(.page,.flow).colored .meta .k{color:var(--teal);}
+
+/* ---- section / exercise header ---- */
+.exh{display:flex;align-items:center;gap:11px;margin:5mm 0 3mm;}
+.exh .idx{font-family:var(--mono);font-size:9pt;font-weight:600;color:var(--fg);
+    border:1px solid var(--hair2);border-radius:6px;padding:4px 11px;letter-spacing:.08em;text-transform:uppercase;}
+.exh h2{font-family:var(--latin);font-size:14pt;font-weight:700;letter-spacing:-.01em;}
+.exh .pts{margin-inline-start:auto;font-family:var(--mono);font-size:8.5pt;font-weight:600;letter-spacing:.1em;
+    color:var(--fg2);border:1px solid var(--hair2);border-radius:20px;padding:4px 13px;}
+html[dir="rtl"] .exh .idx{font-family:var(--ar);font-weight:800;letter-spacing:0;text-transform:none;}
+html[dir="rtl"] .exh h2{font-family:var(--ar);font-weight:800;}
+html[dir="rtl"] .exh .pts{font-family:var(--ar);font-weight:700;letter-spacing:0;}
+:is(.page,.flow).colored .exh .idx{background:var(--grad);color:#fff;border:none;box-shadow:0 3px 9px rgba(15,95,116,.28);}
+:is(.page,.flow).colored .exh h2{color:var(--blue-dark);}
+:is(.page,.flow).colored .exh .pts{background:var(--cream);color:#a06f00;border:none;}
+
+/* ---- // kicker (mono micro-label) ---- */
+.kicker{font-family:var(--mono);font-size:7.5pt;letter-spacing:.18em;color:var(--fg3);
+    display:block;margin-bottom:6px;direction:ltr;text-align:start;}
+:is(.page,.flow).colored .kicker{color:var(--orange);}
+
+/* ---- data / lead callout ---- */
+.data{background:var(--panel);border:1px solid var(--hair);border-inline-start:4px solid var(--fg);
+    border-radius:8px;padding:11px 16px;margin-bottom:4mm;font-size:10pt;line-height:1.65;color:var(--fg2);}
+.data b{color:var(--fg);font-weight:700;}
+html[dir="rtl"] .data{font-size:11pt;line-height:1.9;}
+:is(.page,.flow).colored .data{background:var(--blue-soft);border-color:var(--blue-line);border-inline-start-color:var(--blue);}
+
+/* ---- numbered questions ---- */
+ol.q{list-style:none;counter-reset:q;}
+ol.q > li{counter-increment:q;position:relative;padding-inline-start:30px;margin-bottom:2.5mm;font-size:10.4pt;line-height:1.6;}
+ol.q > li::before{content:counter(q);position:absolute;inset-inline-start:0;top:2px;width:21px;height:21px;
+    border:1px solid var(--hair2);border-radius:5px;font-family:var(--mono);font-size:9pt;font-weight:600;color:var(--fg);
+    display:flex;align-items:center;justify-content:center;background:var(--bg);}
+html[dir="rtl"] ol.q > li{font-family:var(--arb);}
+html[dir="rtl"] ol.q > li::before{font-family:var(--ar);font-weight:800;border-radius:50%;}
+:is(.page,.flow).colored ol.q > li::before{background:var(--blue);color:#fff;border:none;border-radius:50%;}
+ol.sub{list-style:none;counter-reset:s;margin:4px 0 0;padding-inline-start:2px;border-inline-start:1px solid var(--hair);}
+ol.sub li{counter-increment:s;position:relative;padding:2.5px 0 2.5px 26px;font-size:10.1pt;line-height:1.55;}
+ol.sub li::before{content:counter(s,lower-alpha)".";position:absolute;inset-inline-start:10px;top:2.5px;
+    font-family:var(--mono);font-size:9pt;font-weight:600;color:var(--fg3);}
+:is(.page,.flow).colored ol.sub{border-inline-start-color:var(--blue-line);}
+:is(.page,.flow).colored ol.sub li::before{color:var(--teal);}
+
+/* ---- example callout (with outlined «مثال / Exemple» tag) ---- */
+.ex{background:var(--panel);border:1px solid var(--hair);border-inline-start:3px solid var(--fg);
+    border-radius:7px;padding:7px 11px;font-size:9.6pt;line-height:1.6;color:var(--fg2);}
+:is(.page,.flow).colored .ex{background:var(--blue-soft);border-color:var(--blue-line);border-inline-start-color:var(--blue);}
+.ex .extag{display:inline-block;font-family:var(--ar);font-weight:800;font-size:7.4pt;color:var(--fg);
+    background:#fff;border:1px solid var(--fg);border-radius:5px;padding:1px 9px;margin-inline-end:7px;vertical-align:middle;}
+:is(.page,.flow).colored .ex .extag{color:var(--blue-dark);border-color:var(--blue);}
+.ex .q{font-family:var(--ar);font-weight:800;color:var(--fg);}
+:is(.page,.flow).colored .ex .q{color:var(--blue-dark);}
+.ex .lbl{font-family:var(--ar);font-weight:800;color:var(--fg);}
+:is(.page,.flow).colored .ex .lbl{color:var(--teal);}
+
+/* ---- dashed note callout ---- */
+.note{border:1px dashed var(--hair2);border-radius:9px;padding:11px 16px;margin:4mm 0;background:var(--panel);}
+.note .kicker{margin-bottom:5px;}
+.note .nb{font-size:10pt;line-height:1.7;color:var(--fg2);}
+.note b{color:var(--fg);}
+
+/* ---- figure caption ---- */
+.fig figcaption{font-family:var(--mono);font-size:7pt;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--fg3);text-align:center;margin-top:6px;}
+
+/* ---- footer ---- */
+.footer{position:absolute;right:0;left:0;bottom:0;display:flex;align-items:center;justify-content:space-between;
+    padding:8px 16mm;border-top:1px solid var(--hair);
+    font-family:var(--mono);font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);direction:ltr;}
+.footer .b{display:flex;align-items:center;gap:7px;color:var(--fg2);}
+.footer .b .loops{width:18px;height:11px;color:var(--fg);}
+.footer .pn{border:1px solid var(--hair2);color:var(--fg);width:24px;height:24px;border-radius:7px;
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;}
+:is(.page,.flow).colored .footer{border-top-color:var(--blue-line);}
+:is(.page,.flow).colored .footer .b{color:var(--teal);}
+:is(.page,.flow).colored .footer .b .loops{color:var(--orange);}
+:is(.page,.flow).colored .footer .pn{background:var(--grad);color:#fff;border:none;font-family:var(--ar);font-weight:800;}
+
+/* ---- CTA banner (last page, optional) ---- */
+.cta{border:1.5px solid var(--fg);border-radius:14px;overflow:hidden;display:flex;margin-top:5mm;background:#fff;}
+.cta .m{flex:1;padding:14px 18px;}
+.cta .k{font-family:var(--mono);font-size:7.5pt;letter-spacing:.16em;color:var(--fg3);margin-bottom:5px;direction:ltr;text-align:start;}
+.cta .t{font-family:var(--latin);font-weight:800;font-size:14pt;color:var(--fg);}
+.cta .d{font-size:9.5pt;color:var(--fg2);line-height:1.7;margin-top:5px;}
+.cta .s{width:58mm;background:var(--panel);border-inline-start:1.5px solid var(--hair);padding:14px;
+    display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;}
+.cta .btn{background:var(--fg);color:#fff;font-family:var(--latin);font-weight:800;font-size:10pt;padding:9px 16px;
+    border-radius:10px;text-decoration:none;display:flex;align-items:center;gap:8px;}
+.cta .btn svg{width:14px;height:14px;}
+.cta .ph{font-family:var(--mono);font-weight:600;font-size:8.5pt;color:var(--fg2);direction:ltr;}
+html[dir="rtl"] .cta .t,html[dir="rtl"] .cta .btn{font-family:var(--ar);}
+:is(.page,.flow).colored .cta{border-color:var(--orange);}
+:is(.page,.flow).colored .cta .k{color:var(--orange);}
+:is(.page,.flow).colored .cta .t{color:var(--blue-dark);}
+:is(.page,.flow).colored .cta .s{background:var(--cream);border-inline-start-color:#f1d496;}
+:is(.page,.flow).colored .cta .btn{background:var(--orange);}
+:is(.page,.flow).colored .cta .ph{color:#8a6a16;}
+
+/* ---- "did you know / هل تعلم" promo banner (optional) ---- */
+.didyou{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--hair2);
+    border-radius:12px;padding:9px 16px;margin-top:3mm;}
+:is(.page,.flow).colored .didyou{background:var(--cream);border-color:#f1d496;}
+.didyou .ic{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--hair2);
+    display:flex;align-items:center;justify-content:center;}
+.didyou .tt{font-family:var(--ar);font-weight:800;font-size:10.5pt;color:var(--fg);}
+:is(.page,.flow).colored .didyou .tt{color:#8a6a16;}
+.didyou .bd{font-size:9pt;color:var(--fg2);line-height:1.55;}
+
+/* ---- "exclusive content" badge (in hero kicker row) ---- */
+.excl{font-family:var(--ar);font-weight:700;font-size:7.5pt;color:var(--fg);background:var(--panel);
+    border:1px solid var(--hair2);border-radius:999px;padding:3px 11px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.excl .loops{width:15px;height:9px;}
+:is(.page,.flow).colored .excl{color:var(--blue-dark);background:var(--blue-soft);border-color:var(--blue-line);}
+
+/* ---- MathJax (CHTML): keep normal weight ---- */
+mjx-container{color:var(--fg) !important;font-weight:400 !important;font-size:1.0em !important;}
+
+/* ---- screen-only export button ---- */
+.toolbar{max-width:210mm;margin:0 auto 18px;display:flex;justify-content:flex-end;padding:0 4px;}
+.toolbar button{font-family:var(--mono);font-weight:600;font-size:9pt;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--fg);color:#fff;border:none;padding:11px 22px;border-radius:8px;cursor:pointer;}
+:is(.page,.flow).colored ~ .toolbar button,.colored-doc .toolbar button{background:var(--blue-dark);}
+
+@media print{
+  body{background:#fff;padding:0;}
+  .toolbar{display:none;}
+  .page{box-shadow:none;margin:0;page-break-after:always;}
+  .page:last-child{page-break-after:auto;}
+}
+@page{size:A4;margin:0;}
+
+/* ============ book-flow overrides (wael-flow.css) ============ */
+/* =====================================================================
+   WAEL DESIGN SYSTEM — BOOK-FLOW overrides
+   Include this <style> block *AFTER* the base wael-theme.css.
+   It swaps the fixed 210x297 .page model for a single continuous .flow
+   stream that the print engine paginates. The per-page top bar, footer
+   (with live page number) and the reserved margins are supplied by
+   scripts/render_flow.py at PDF time — do NOT place them by hand here.
+   The diagonal WAELDOCUMENTS.COM watermark is a tiled background on .flow,
+   so it repeats on every page behind the content.
+   ===================================================================== */
+
+/* ---- continuous content stream (replaces .page) ---- */
+.flow{
+  width:210mm;                 /* screen preview at true A4 width           */
+  margin:0 auto;
+  background:var(--bg);
+  color:var(--fg);
+  padding:16mm 16mm 18mm;      /* screen only; print padding comes from @page */
+  position:relative;
+  box-shadow:0 10px 40px rgba(0,0,0,.16);
+  /* faint diagonal brand watermark, tiled -> repeats on every printed page */
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='190'%3E%3Ctext%20x='150'%20y='100'%20font-family='monospace'%20font-size='15'%20fill='%230f8079'%20fill-opacity='0.05'%20transform='rotate(-30%20150%20100)'%20text-anchor='middle'%20letter-spacing='2'%3EWAELDOCUMENTS.COM%3C/text%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-position:center top;
+}
+/* monochrome finish -> black watermark tile */
+.flow.mono{
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='190'%3E%3Ctext%20x='150'%20y='100'%20font-family='monospace'%20font-size='15'%20fill='%23000000'%20fill-opacity='0.045'%20transform='rotate(-30%20150%20100)'%20text-anchor='middle'%20letter-spacing='2'%3EWAELDOCUMENTS.COM%3C/text%3E%3C/svg%3E");
+}
+.flow > *{position:relative;z-index:1;}
+
+/* Colored palette in flow mode: the base theme's colored hooks were generalised
+   to `:is(.page,.flow).colored ...`, so add class `colored` to `.flow` for the
+   colored finish, or omit it (add `mono` for the B&W watermark) for monochrome.
+   No palette is duplicated here. */
+
+/* ---- continuous-flow / break policy ----
+   The user asked for TRUE continuous flow: let text break freely; only keep
+   atomic blocks whole so we never bisect a figure or strand a heading. */
+.flow p, .flow li, .flow .data, .flow .note, .flow .ex{ break-inside:auto; }
+.flow .fig, .flow .meta, .flow figure, .flow img, .flow svg.figsvg,
+.flow table, .flow tr{ break-inside:avoid; }
+.flow h1, .flow h2, .flow h3, .flow .exh, .flow .hero{ break-after:avoid; }
+.flow img, .flow svg.figsvg{ max-width:100%; height:auto; }
+
+/* section separator between two different source docs (not a blank page) */
+.flow .srcbreak{ margin:8mm 0 6mm; border:none; border-top:1px solid var(--hair); }
+.page.colored .srcbreak, .flow .srcbreak{ border-top-color:var(--blue-line); }
+
+/* ---- screen-only note that per-page furniture is added at export ---- */
+.flow-hint{ max-width:210mm; margin:0 auto 10px; font-family:var(--mono);
+  font-size:8pt; letter-spacing:.08em; color:var(--fg3); text-align:center; }
+
+@media print{
+  body{ background:#fff; padding:0; }
+  .toolbar, .flow-hint{ display:none; }
+  .flow{
+    width:auto; max-width:none; margin:0; padding:0;   /* margins come from render_flow.py */
+    box-shadow:none;
+  }
+  /* Do NOT set @page margins here — render_flow.py owns them so it can reserve
+     space for the running header/footer. */
+}
+
+</style>
+</head>
+
+<!-- data-subject / data-site / data-phone feed the running header & footer -->
+<body data-subject="Recueil — Sciences Physiques" data-site="waeldocuments.com" data-phone="+216 50 40 40 42">
+
+<p class="flow-hint">Preview — the top bar, footer &amp; page number are added on PDF export (render_flow.py).</p>
+
+<!-- one continuous stream; add `colored` (default) or `mono`. NO .page boxes. -->
+<div class="flow colored">
+
+  <!-- ===== Source A ===== -->
+  <div class="hero">
+    <div class="kick">Recueil · Compilation</div>
+    <h1>Titre du recueil</h1>
+    <div class="sub">Niveau · Matière · Année</div>
+  </div>
+
+  <div class="meta">
+    <div><div class="k">Source</div><div class="v">Document A</div></div>
+    <div><div class="k">Pages</div><div class="v">1–3</div></div>
+    <div><div class="k">Type</div><div class="v">Exercices</div></div>
+  </div>
+
+  <div class="exh"><span class="idx">EX 1</span><h2>Intitulé de l'exercice</h2><span class="pts">4 pts</span></div>
+  <div class="data"><b>Données :</b> transcrivez ici l'énoncé exactement — valeurs, symboles et unités inchangés (p. ex. \(R = 40\,\Omega\), \(\tau = 2\ \text{ms}\)).</div>
+  <ol class="q">
+    <li>Première question, recopiée mot à mot depuis la source.</li>
+    <li>Deuxième question. Le texte peut se poursuivre librement d'une page à l'autre — c'est voulu.</li>
+  </ol>
+  <div class="note"><span class="kicker">// Note</span><div class="nb">Une remarque du document, gardée telle quelle.</div></div>
+
+  <div class="fig">
+    <svg class="figsvg" viewBox="0 0 260 90" width="260" height="90" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="14" y="30" width="232" height="30" rx="4"/><line x1="70" y1="30" x2="70" y2="60"/>
+      <line x1="150" y1="30" x2="150" y2="60"/><text x="40" y="22" font-size="9" stroke="none" fill="currentColor">E</text>
+    </svg>
+    <div class="figcap">Figure redessinée en SVG propre (topologie + labels conservés).</div>
+  </div>
+
+  <!-- separator between two DIFFERENT source documents (not a blank page) -->
+  <hr class="srcbreak">
+
+  <!-- ===== Source B ===== -->
+  <div class="exh"><span class="idx">EX 2</span><h2>Deuxième document, à la suite</h2><span class="pts">6 pts</span></div>
+  <p>Le contenu du deuxième PDF s'enchaîne directement, sans page vide. Formule d'exemple : \[ u_C(t) = E\left(1 - e^{-t/\tau}\right) \]</p>
+
+</div><!-- /.flow -->
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Source PDFs, scratch working files, and generated deliverables —
+# kept out of the repo (folders preserved via .gitkeep)
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+work/*
+!work/.gitkeep
+
+# Claude Code local machine settings
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini

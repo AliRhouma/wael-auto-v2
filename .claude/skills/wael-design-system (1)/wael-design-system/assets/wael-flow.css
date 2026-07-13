@@ -1,0 +1,73 @@
+/* =====================================================================
+   WAEL DESIGN SYSTEM — BOOK-FLOW overrides
+   Include this <style> block *AFTER* the base wael-theme.css.
+   It swaps the fixed 210x297 .page model for a single continuous .flow
+   stream that the print engine paginates. The per-page top bar, footer
+   (with live page number) and the reserved margins are supplied by
+   scripts/render_flow.py at PDF time — do NOT place them by hand here.
+   The diagonal WAELDOCUMENTS.COM watermark is a tiled background on .flow,
+   so it repeats on every page behind the content.
+   ===================================================================== */
+
+/* ---- continuous content stream (replaces .page) ---- */
+.flow{
+  width:210mm;                 /* screen preview at true A4 width           */
+  margin:0 auto;
+  background:var(--bg);
+  color:var(--fg);
+  padding:16mm 16mm 18mm;      /* screen only; print padding comes from @page */
+  position:relative;
+  box-shadow:0 10px 40px rgba(0,0,0,.16);
+  /* faint diagonal brand watermark, tiled -> repeats on every printed page */
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='320'%20height='210'%3E%3Ctext%20x='160'%20y='110'%20font-family='monospace'%20font-size='19'%20font-weight='bold'%20fill='%230f8079'%20fill-opacity='0.06'%20transform='rotate(-30%20160%20110)'%20text-anchor='middle'%20letter-spacing='3'%3EWAEL%20ACADEMY%3C/text%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-position:center top;
+}
+/* monochrome finish -> black watermark tile */
+.flow.mono{
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='320'%20height='210'%3E%3Ctext%20x='160'%20y='110'%20font-family='monospace'%20font-size='19'%20font-weight='bold'%20fill='%23000000'%20fill-opacity='0.05'%20transform='rotate(-30%20160%20110)'%20text-anchor='middle'%20letter-spacing='3'%3EWAEL%20ACADEMY%3C/text%3E%3C/svg%3E");
+}
+.flow > *{position:relative;z-index:1;}
+
+/* Colored palette in flow mode: the base theme's colored hooks were generalised
+   to `:is(.page,.flow).colored ...`, so add class `colored` to `.flow` for the
+   colored finish, or omit it (add `mono` for the B&W watermark) for monochrome.
+   No palette is duplicated here. */
+
+/* ---- continuous-flow / break policy ----
+   The user asked for TRUE continuous flow: let text break freely; only keep
+   atomic blocks whole so we never bisect a figure or strand a heading. */
+.flow p, .flow li, .flow .data, .flow .note, .flow .ex{ break-inside:auto; }
+.flow .fig, .flow .meta, .flow figure, .flow img, .flow svg.figsvg,
+.flow table, .flow tr{ break-inside:avoid; }
+.flow h1, .flow h2, .flow h3, .flow .exh, .flow .hero{ break-after:avoid; }
+.flow img, .flow svg.figsvg{ max-width:100%; height:auto; }
+
+/* RULE 4 — every new chapter starts on a fresh page (first one doesn't add a blank) */
+.flow .chapter{break-before:page;}
+.flow .chapter:first-child{break-before:auto;}
+
+/* RULES 1-3 — figures/graphs are whole, never fragmented, no caption, no added label */
+.flow .fig, .flow figure, .flow .figrow{break-inside:avoid;}
+.flow .fig img, .flow figure img, .flow .fig svg, .flow figure svg{max-width:100%;height:auto;display:block;}
+.flow .fig figcaption, .flow figure figcaption{display:none;}   /* no bottom title */
+.flow .figrow{display:flex;align-items:flex-start;justify-content:center;}  /* keep a row of figures on one line, original order + gap */
+
+/* section separator between two different source docs (not a blank page) */
+.flow .srcbreak{ margin:8mm 0 6mm; border:none; border-top:1px solid var(--hair); }
+.page.colored .srcbreak, .flow .srcbreak{ border-top-color:var(--blue-line); }
+
+/* ---- screen-only note that per-page furniture is added at export ---- */
+.flow-hint{ max-width:210mm; margin:0 auto 10px; font-family:var(--mono);
+  font-size:8pt; letter-spacing:.08em; color:var(--fg3); text-align:center; }
+
+@media print{
+  body{ background:#fff; padding:0; }
+  .toolbar, .flow-hint{ display:none; }
+  .flow{
+    width:auto; max-width:none; margin:0; padding:0;   /* margins come from render_flow.py */
+    box-shadow:none;
+  }
+  /* Do NOT set @page margins here — render_flow.py owns them so it can reserve
+     space for the running header/footer. */
+}

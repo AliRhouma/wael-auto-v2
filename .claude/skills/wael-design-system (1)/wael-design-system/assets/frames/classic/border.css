@@ -1,0 +1,6 @@
+/* full-page gradient border ring, repeats on every printed page (fixed) */
+.wael-frame-border{position:fixed;inset:8mm;border:2.6px solid transparent;border-radius:15px;
+  background:linear-gradient(148deg,#23ac76,#149a76,#0e7d7a,#155f74,#183f6b) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+          mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:0;}
