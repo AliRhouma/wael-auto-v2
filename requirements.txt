@@ -1,0 +1,5 @@
+# wael-batch pipeline dependencies
+# After installing, run: playwright install chromium
+pymupdf      # 'fitz' — rasterize + read PDFs
+pillow       # 'PIL' — image handling / figure crops
+playwright   # headless Chromium render of HTML -> A4 PDF
