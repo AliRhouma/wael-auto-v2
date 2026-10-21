@@ -6,5 +6,12 @@
   "kind": "Cours",
   "subject": "Cours SVT · La reproduction — Bac",
   "toc_group": "Trimestre 1",
-  "finish": "colored"
+  "finish": "colored",
+  "cover": "image",
+  "cover_niveau": "Bac — Sciences expérimentales",
+  "cover_matiere": "Sciences de la vie et de la terre",
+  "cover_label": "الدرس:",
+  "cover_cours": "La reproduction humaine",
+  "cover_offre": "خطوة بخطوة",
+  "footer_offre": "Bronze"
 }

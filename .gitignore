@@ -19,3 +19,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Generated stand-alone covers (3+ GB, rebuild with tools/wael/cover/gen_all_covers.py)
+/cover/

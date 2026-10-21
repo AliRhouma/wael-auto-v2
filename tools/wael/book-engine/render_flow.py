@@ -6,8 +6,10 @@ reproducing the reference HTML's frame design (colors, gradient, icon shapes, pi
 
   HEADER (top band):  [gradient logo box: white monitor screen + stand + two interlocking loops]
                       Wael Academy  /  في تُرابنا.. مغامرة بمغامرة   ····   [pale section subpill]
-  FOOTER (bottom band): [white social pill: FB · IG · TikTok · YouTube · Wael Academy]
-                      ····   waeldocuments.com / +216 50 40 40 42   [ / N ][gradient page tile]
+  FOOTER (bottom band): [offer logo] [teal pill: FB · IG · TikTok · YouTube · @WaelAcademy]
+                      ····   [teal pill: globe www.WaelAcademy.com] [teal pill: phone +(216) 50 404 334]
+                      [ / N ][gradient page tile]
+  The offer logo is logos/<data-offre>.png (default Bronze), embedded as a data URI.
   Hairline top/bottom borders (#c5dde0). Margins: 24 mm top / 13 mm bottom, and an
   asymmetric spiral-binding gutter on the sides — 23 mm on the bound (spine) edge,
   14 mm on the outer edge. The spine side follows text direction (RTL binds right,
@@ -104,26 +106,70 @@ def header(subject, brand, tagline=None, pad_l=OUTER, pad_r=OUTER):
       "</div>")
 
 
-def footer(site, phone, brand, pad_l=OUTER, pad_r=OUTER):
-    icons = "".join(social(p) for p in (FB, IG, TT, YT))
+# teal pill (Wael Academy contact style) + its glyphs: phone handset, globe
+PILL    = "linear-gradient(90deg,#3aa9ab 0%,#1b7880 100%)"
+PILL_IC = "#1b7880"   # glyph colour inside the white icon circles
+PHONE = ("M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 "
+         "1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 "
+         "3.6 1 1 0 0 1-.25 1z")
+GLOBE = ("<svg width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='{c}' stroke-width='2.2' "
+         "style='display:block'><circle cx='12' cy='12' r='9.5'/><path d='M2.5 12h19M12 2.5c3 3 3 16 "
+         "0 19M12 2.5c-3 3-3 16 0 19'/></svg>")
+
+
+def white_ic(inner):   # a teal glyph on a white circle (sits inside a teal pill)
+    return ("<span style=\"display:inline-flex;width:15px;height:15px;border-radius:50%;background:#fff;"
+            "align-items:center;justify-content:center;-webkit-print-color-adjust:exact;"
+            f"print-color-adjust:exact;\">{inner}</span>")
+
+
+def glyph(path, size=9):
+    return (f"<svg width='{size}' height='{size}' viewBox='0 0 24 24' fill='{PILL_IC}' "
+            f"style='display:block'><path d='{path}'/></svg>")
+
+
+def pill(icons, text):
+    return (f"<span style=\"display:inline-flex;align-items:center;gap:4px;background:{PILL};"
+            "border-radius:999px;padding:2px 9px 2px 3px;-webkit-print-color-adjust:exact;"
+            "print-color-adjust:exact;\">"
+            f"{icons}<span style='font-weight:700;font-size:8.5px;color:#fff;white-space:nowrap;"
+            f"margin-left:2px;' dir='ltr'>{text}</span></span>")
+
+
+def offre_logo(offre, html_path):
+    """The offer logo (logos/<offre>.png) as a small data URI — running templates can't load files."""
+    if not offre:
+        return ""
+    here = pathlib.Path(__file__).resolve()
+    for base in [*here.parents, *pathlib.Path(html_path).resolve().parents]:
+        f = base / "logos" / f"{offre}.png"
+        if f.exists():
+            import base64, io
+            from PIL import Image
+            im = Image.open(f); im.thumbnail((140, 120))
+            buf = io.BytesIO(); im.save(buf, "PNG", optimize=True)
+            uri = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+            return f"<img src='{uri}' style='height:30px;width:auto;display:block;'>"
+    print(f"  !! offer logo not found: logos/{offre}.png — footer without logo")
+    return ""
+
+
+def footer(site, phone, handle, logo="", pad_l=OUTER, pad_r=OUTER):
+    icons = "".join(white_ic(glyph(p)) for p in (FB, IG, TT, YT))
     return (
-      f"<div style=\"width:100%;box-sizing:border-box;padding:5px {pad_r} 2px {pad_l};"
+      f"<div style=\"width:100%;box-sizing:border-box;padding:3px {pad_r} 0 {pad_l};"
       "font-family:'Segoe UI',Tahoma,Arial,sans-serif;display:flex;justify-content:space-between;"
-      f"align-items:center;border-top:1px solid {LINE2};transform:translateY(3.5mm);"
+      f"align-items:center;border-top:1px solid {LINE2};transform:translateY(3.5mm);direction:ltr;"
       "-webkit-print-color-adjust:exact;print-color-adjust:exact;\">"
-        # ── white social pill: four gradient-circle icons + name ──
-        f"<span style=\"display:inline-flex;align-items:center;gap:5px;background:#fff;"
-        f"border:1px solid {LINE2};border-radius:999px;padding:3px 11px 3px 5px;"
-        "-webkit-print-color-adjust:exact;print-color-adjust:exact;\">"
-          f"{icons}"
-          f"<span style='font-weight:700;font-size:9px;color:{TEAL_D};margin-left:3px;'>{brand}</span>"
+        # ── offer logo + teal social pill (four icons + @handle) ──
+        "<span style='display:inline-flex;align-items:center;gap:7px;'>"
+          f"{logo}{pill(icons, handle)}"
         "</span>"
-        # ── contact block + gradient page-number tile ──
-        "<span style='display:inline-flex;align-items:center;gap:9px;'>"
-          f"<span style=\"font-family:Consolas,'Segoe UI',monospace;font-size:6.6px;letter-spacing:.06em;"
-          f"text-transform:uppercase;color:{INK2};text-align:right;line-height:1.5;\">"
-          f"{site}<br>{phone}</span>"
-          "<span style='display:inline-flex;align-items:center;gap:5px;'>"
+        # ── website pill + phone pill + gradient page-number tile ──
+        "<span style='display:inline-flex;align-items:center;gap:6px;'>"
+          f"{pill(white_ic(GLOBE.format(c=PILL_IC)), site)}"
+          f"{pill(white_ic(glyph(PHONE)), phone)}"
+          "<span style='display:inline-flex;align-items:center;gap:5px;margin-left:3px;'>"
             f"<span style='font-family:Consolas,monospace;font-size:7px;color:{INK3};'>"
             "/ <span class='totalPages'></span></span>"
             f"<span style=\"display:inline-flex;min-width:20px;height:20px;border-radius:7px;background:{GRAD};"
@@ -133,6 +179,28 @@ def footer(site, phone, brand, pad_l=OUTER, pad_r=OUTER):
           "</span>"
         "</span>"
       "</div>")
+
+
+def add_cover(src, pdf):
+    """Image cover (BOOK-GENERATION-GUIDE §8B) as page 1, from the cover_* fields of the
+    book.config.json next to the HTML. Skipped when "cover" is "html"/"none" or no cover_niveau."""
+    cfg_path = src.parent / "book.config.json"
+    if not cfg_path.exists():
+        return
+    import json, sys
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    if cfg.get("cover", "image") != "image" or not cfg.get("cover_niveau"):
+        return
+    here = pathlib.Path(__file__).resolve()
+    tool = next((p / "tools" / "wael" / "cover" for p in [*here.parents, *src.parents]
+                 if (p / "tools" / "wael" / "cover" / "build_cover.py").exists()), None)
+    if not tool:
+        print("  !! build_cover.py not found — PDF has no image cover"); return
+    sys.path.insert(0, str(tool))
+    from build_cover import build
+    build(cfg["cover_niveau"], cfg.get("cover_matiere", ""), cfg.get("cover_cours", ""),
+          (cfg.get("cover_offre") or "خطوة بخطوة") + ".png", src.parent / "cover",
+          cfg.get("cover_label") or "الدرس:", prepend=pdf)
 
 
 def main(html, subject):
@@ -152,8 +220,10 @@ def main(html, subject):
             subject:b.dataset.subject||'',
             brand:b.dataset.brand||'Wael Academy',
             tagline:b.dataset.tagline||'',
-            site:b.dataset.site||'waeldocuments.com',
-            phone:b.dataset.phone||'+216 50 40 40 42',
+            handle:b.dataset.handle||'@WaelAcademy',
+            site:b.dataset.site||'www.WaelAcademy.com',
+            phone:b.dataset.phone||'+(216) 50 404 334',
+            offre:b.dataset.offre||'Bronze',
             dir:(b.getAttribute('dir')||document.documentElement.getAttribute('dir')||'ltr').toLowerCase()};}""")
         subject = subject or d["subject"]
         # spine side follows text direction: RTL binds right, LTR binds left → wide gutter there
@@ -161,9 +231,10 @@ def main(html, subject):
         pad_l, pad_r = (OUTER, GUTTER) if rtl else (GUTTER, OUTER)
         pg.pdf(path=str(pdf), format="A4", print_background=True, display_header_footer=True,
                header_template=header(subject, d["brand"], d["tagline"], pad_l, pad_r),
-               footer_template=footer(d["site"], d["phone"], d["brand"], pad_l, pad_r),
+               footer_template=footer(d["site"], d["phone"], d["handle"], offre_logo(d["offre"], src), pad_l, pad_r),
                margin={"top":"24mm","bottom":"13mm","left":pad_l,"right":pad_r})  # spiral gutter: 23mm spine / 14mm outer, side by dir
         b.close()
+    add_cover(src, pdf)
     # verify: page count + rasterize with PyMuPDF (poppler-free)
     try:
         import fitz

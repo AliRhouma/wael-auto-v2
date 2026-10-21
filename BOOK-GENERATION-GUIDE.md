@@ -15,7 +15,8 @@ A **book‑flow** document (the WaelDocuments / Wael Academy house style): all t
 of one folder, compiled **in order** into **one continuous A4 book** where content flows
 page‑to‑page with no wasted space, every page carries the same **frame** (header +
 footer + page number + watermark), each **chapter starts on a new page**, each lesson/exercise
-carries a **QR code**, and the branding is **Wael Academy**.
+carries a **QR code**, and the branding is **Wael Academy**. Page 1 is always the full‑page
+**Wael Academy image cover** (niveau · matière · cours/exam name · offer logo — §8B).
 
 Two book kinds share the exact same engine; only the content classification differs:
 - **Cours book** — lessons (V1, V2, …), transcribed in full.
@@ -505,8 +506,9 @@ footer + watermark + margins**. The preset has four parts, all colocated:
       data-brand="Wael Academy"
       data-handle="@WaelAcademy"
       data-tagline="في تُرابنا.. مغامرة بمغامرة"
-      data-phone="+216 50 40 40 42"
-      data-site="waeldocuments.com"
+      data-phone="+(216) 50 404 334"
+      data-site="www.WaelAcademy.com"
+      data-offre="{{OFFRE}}"
       data-cta="سجل معانا وأقرى عن بعد مع منصة Wael Academy"
       data-subject="{{SUBJECT}}"
       data-watermark="Wael Academy">
@@ -528,13 +530,20 @@ separate the frame from the body.
   - on the far (end) side a **rounded pale subpill** (`#f2f9fa` fill, `#c5dde0` border, radius 999px)
     carrying the running **section label** in deep teal `#045260` — wired to `data-subject`, never
     hardcoded.
-- **Footer (bottom band)** — social pill on the start side, contact + page badge on the end side:
-  - a **white rounded social pill** (`#c5dde0` border, soft shadow) holding **four gradient‑circle
-    icons — Facebook · Instagram · TikTok · YouTube** (white glyphs on
-    `linear-gradient(155deg,#0fab8f 0%,#067360 100%)` circles) — then the **`Wael Academy`** name in
-    deep teal `#045260`;
-  - a right‑aligned **contact block**: `waeldocuments.com` over `+216 50 40 40 42` (`data-site` /
-    `data-phone`, mono, uppercase, `#3f5b62`);
+- **Footer (bottom band)** — offer logo + social pill on the left, Wael Academy contact pills +
+  page badge on the right (always laid out left→right, also in RTL books):
+  - the **offer logo** (~30 px high) = `logos/<data-offre>.png`, embedded by `render_flow.py` as a
+    data URI (running templates can't load files). `data-offre` is filled by `build_book.py` from
+    `book.config.json`: `footer_offre`, else `cover_offre` (§8B), else **`Bronze`**. Use only a
+    file name that exists in `logos/` — if it's missing the footer renders without a logo and the
+    renderer prints `!! offer logo not found`;
+  - a **teal social pill** (`linear-gradient(90deg,#3aa9ab,#1b7880)`, radius 999px) holding **four
+    white‑circle icons — Facebook · Instagram · TikTok · YouTube** (teal glyphs) then
+    **`@WaelAcademy`** (`data-handle`) in bold white;
+  - a **website pill** (same teal, white globe icon): **`www.WaelAcademy.com`** (`data-site`);
+  - a **phone pill** (same teal, white handset icon): **`+(216) 50 404 334`** (`data-phone`).
+    These are the **Wael Academy** contacts — **never** the old WaelDocuments ones
+    (`waeldocuments.com` / `+216 50 40 40 42`); if an old book still carries them, replace them;
   - a **gradient rounded page‑number tile** (~26 px, radius ~8 px, same gradient, white number) with
     the `/ N` total (`#7c959b`) beside it — the page number and total are Chromium's **live counters**
     (`pageNumber` / `totalPages`), never hardcoded.
@@ -689,9 +698,90 @@ filename, and re‑render — the book picks it up. Empty slots simply print the
   ```
 - Never insert empty spacers to "push" content (that recreates the wasted‑space problem). Let
   text break naturally; only figures/tables/headers are kept whole.
-- Front matter: a **cover** (title, subtitle, `Pr. …`) **alone on page 1**, then a **Sommaire**
-  (chapters, with the lesson/exercise labels) **on its own page next** — the cover and the Sommaire
-  never share a page (same fresh‑page rule as chapters, via `.cover` / `.toc` `break-after:page`).
+- Front matter: the **image cover** (§8B) **alone on page 1**, then a **Sommaire**
+  (chapters, with the lesson/exercise labels) **on its own page next**. The image cover is NOT part
+  of the flow — it is rendered separately and prepended to the PDF — so `book.html` starts with the
+  Sommaire (`.toc` `break-after:page`). The old in‑flow text cover (`.cover`: title, subtitle,
+  `Pr. …`) is legacy: only emitted when `book.config.json` has `"cover": "html"`.
+
+---
+
+## 8B. Phase G‑bis — The cover page (niveau · matière · cours/exam · offer logo)
+
+> **Every book's page 1 is the Wael Academy image cover**, built from the fixed template
+> `Book Cover.png` (blue background, Wael Academy logo top, green band, red band, contact footer).
+> The agent only fills four slots; it never redraws or edits the template itself.
+
+**What goes where (top → bottom):**
+
+| Slot | Content | Font | Source |
+|---|---|---|---|
+| **Green band** | the **niveau** (e.g. `Bac — Mathématiques`) | **Lalezar** | key of `niveaux-matieres.json` |
+| **Red band** | the **matière** (e.g. `Math`, `فيزياء`) | **FC Albert Arabic** | an entry under that niveau in `niveaux-matieres.json` |
+| **Line under the red band** | `<label> <name>` — the **lesson or exam name**, e.g. `الدرس: TP1 création base de données`, `الامتحان: Devoir de synthèse n°1` | **FC Albert Arabic** | the source document (see below) |
+| **Under that** | the **offer logo** (`خطوة بخطوة`, `Bronze +`, `عرض الأوائل`, …) | — | one PNG from `logos/` |
+
+**Rules for filling the slots:**
+1. **Niveau & matière come from `niveaux-matieres.json` only — copied character‑for‑character**
+   (same accents, same `—` dash, same Arabic/French spelling as the JSON). Pick the JSON key that
+   matches the source's level/section and the subject entry under it. Never invent or translate a
+   niveau/matière; if the source's subject isn't listed under its niveau, **ask the user**.
+2. **Cours / exam name = verbatim from the source** (its title page, header, or the folder name if
+   the source has no title). Keep the source's language and spelling (`TP1 création base de
+   données` stays French inside the Arabic line — the tool isolates its direction automatically).
+3. **Label** before the name, chosen by what the book is:
+   - `الدرس:` — a lesson / cours (default)
+   - `الامتحان:` — an exam / devoir / bac paper
+   - `السلسلة:` — an exercise series
+   - a whole‑trimester or whole‑subject compilation with no single title → **omit the line**
+     (no `--cours`); the label is then hidden too.
+4. **Offer logo** = the file name (without `.png`) of one image in `logos/`. Use the offer the user
+   names; default **`خطوة بخطوة`** when none is given. Never use a logo that isn't in `logos/`.
+5. **Fonts:** Lalezar loads from Google Fonts. FC Albert Arabic is a commercial font: the tool
+   uses it from `tools/wael/cover/fonts/` when the file is there, otherwise falls back to Cairo
+   Black and prints `FC Albert Arabic not found -> Cairo fallback` — mention that in the hand‑off.
+6. **Long text never overflows:** each line auto‑shrinks to fit its band. Don't abbreviate or
+   rewrite a long name to make it fit.
+7. **Don't move the bands or the logo** per book; positions are fixed in
+   `tools/wael/cover/build_cover.py` (green 27.4–35.9 %, red 37.5–43.1 %, name line ≈ 44.6 %,
+   logo 52–79 % of the page height). Change them there, once, for all books.
+
+**Record the cover in `book.config.json`** (so a rebuild reproduces it):
+```json
+"cover": "image",
+"cover_niveau":  "Bac — Économie & Gestion",
+"cover_matiere": "Informatique",
+"cover_label":   "الدرس:",
+"cover_cours":   "TP1 création base de données",
+"cover_offre":   "خطوة بخطوة"
+```
+
+**Build it — automatic.** `render_flow.py` (tools/wael/book-engine) reads the `cover_*` fields
+of the `book.config.json` next to `book.html` and, right after rendering, builds the cover and
+inserts it as **page 1 of `book.pdf`** (also writes `cover.html|pdf|png`). So filling the config
+is all the agent has to do; every re‑render re‑adds the cover. It is skipped when `"cover"` is
+`"html"` / `"none"` or `cover_niveau` is empty. The page‑number counter in the footer starts on
+the page after the cover (the cover itself has no frame).
+
+Manual equivalent (e.g. to preview `cover.png` before the render, at the ⏸ STOP — drop `--prepend`):
+```
+python tools/wael/cover/build_cover.py \
+  --niveau  "<cover_niveau>"  --matiere "<cover_matiere>" \
+  --label   "<cover_label>"   --cours   "<cover_cours>" \
+  --logo    "<cover_offre>.png" \
+  --out     "work/<Book Name>/cover" \
+  --prepend "work/<Book Name>/book.pdf"
+```
+- Writes `work/<Book Name>/cover.html|pdf|png` and inserts the cover as **page 1 of `book.pdf`**.
+- Safe to re‑run: if `book.pdf` already has a Wael cover it is **replaced, not stacked**.
+- Show the user `cover.png` together with `book.html` at the ⏸ STOP (§9) so the cover text gets
+  proofread in the same review (you may build the cover without `--prepend` first for that).
+
+**Stand‑alone covers (no book):** `python tools/wael/cover/gen_all_covers.py` renders every
+offer × niveau × matière cover (no cours line) into
+`cover/<offre>/<niveau>/<matière>/<matière> - <niveau> - <offre>.pdf|png`; existing files are
+skipped (`--force` to redo, `--only "<offre>"` for one offer). Re‑run with `--force` after the
+JSON, the template, the logos or the fonts change.
 
 ---
 
@@ -814,6 +904,8 @@ work/<Book Name>/
   fragments/<id>.html     # per-unit verbatim transcription (body only)
   book.urls.json          # OPTIONAL: video URLs if you auto-fill QRs with segno (§7 note)
   gen_qr.py               # OPTIONAL: book.urls.json → qr/*.svg
+  book.config.json        # title/subject + the cover_* fields (§8B)
+  cover.html cover.pdf cover.png   # the image cover (§8B), prepended as page 1 of book.pdf
   book.html  book.pdf     # assembled + rendered here first
 ```
 
@@ -854,12 +946,15 @@ PyMuPDF to verify.
       **no captions**, no invented labels.
 - [ ] **Geometric figures** (circuits, graphs, charts, shapes) are **redrawn SVG referenced from
       `figs-svg/`** (external, editable), not PNG crops; non‑geometric figures stay whole PNGs.
+- [ ] **Image cover is page 1** (§8B): niveau + matière exactly as in `niveaux-matieres.json`,
+      cours/exam name verbatim from the source with the right label (`الدرس:` / `الامتحان:` /
+      `السلسلة:`), the agreed offer logo; nothing clipped; only one cover page in the PDF.
 - [ ] Cover alone on page 1; Sommaire on its own separate page before the first chapter; each
       chapter starts on a new page; no blank pages; no wasted vertical space.
 - [ ] Frame identical on every page (no page border): **header** (gradient logo box + monitor/loops
-      icon · `Wael Academy` + Arabic tagline · pale section subpill) + **footer** (white social pill:
-      FB · IG · TikTok · YouTube + `Wael Academy` · `waeldocuments.com` / `+216 50 40 40 42` contact ·
-      gradient page‑number badge) + hairline top/bottom borders + crisp full‑bleed `.wm`
+      icon · `Wael Academy` + Arabic tagline · pale section subpill) + **footer** (offer logo ·
+      teal social pill FB · IG · TikTok · YouTube + `@WaelAcademy` · teal `www.WaelAcademy.com`
+      pill · teal `+(216) 50 404 334` pill · gradient page‑number badge; no WaelDocuments contact) + hairline top/bottom borders + crisp full‑bleed `.wm`
       "WAEL ACADEMY" diagonal watermark (real text, reaches the side edges). Margins = top 24 ·
       bottom 13 · sides 15 mm (sides = spiral-binding clearance).
 - [ ] Every lesson/exercise shows a QR **emplacement** (title + slot) referencing `qr/<id>.svg`
@@ -886,9 +981,11 @@ PyMuPDF to verify.
 5. figures by kind          → geometric → redraw external SVG (figs-svg/); pictorial → whole PNG (figs/)  (§4)
    • hybrid pages: use the ink‑removed grid; redraw kept curves as SVG  (§4, §4B)
 6. prepare qr/<id>.svg      → EMPTY slots per unit     (§7, user fills them by hand; segno optional)
-7. build_book.py            → book.html                (cover+TOC+chapters+fragments+frame+figs-svg/)
-   ⏸ STOP — hand book.html to the user; wait for review + an explicit "render" before continuing  (§9)
+7. build_book.py            → book.html                (TOC+chapters+fragments+frame+figs-svg/)
+   build_cover.py           → cover.png                (§8B: niveau/matière from JSON, cours/exam name, offer logo)
+   ⏸ STOP — hand book.html + cover.png to the user; wait for review + an explicit "render"  (§9)
 8. render_flow.py           → book.pdf + verify        (§9, only after the user's go‑ahead)
+                               (render_flow.py also builds the cover → page 1 of book.pdf, §8B)
 9. answer-leak scan (exercices) + eyeball + deliver
 10. (on request) apply a skin → book-<skin>.html/pdf   (boxed / hand / mono; base untouched)  (§5B)
 ```
@@ -899,8 +996,9 @@ geometric/line figures, extract‑whole (PNG) for the rest**, and on hybrid page
 in exercise books / read‑&‑transcribe it in cours books**. One thing you must **not** assume: after
 building `book.html` the agent **stops and waits for the user's approval before rendering the PDF —
 never auto‑renders** (the ⏸ STOP in §9). Ask only if: the content is Arabic (RTL) and direction is
-unclear, the folder mixes unrelated subjects, a required statement is missing, or a figure is
-heavily hand‑drawn and it's ambiguous whether to redraw or crop it.
+unclear, the folder mixes unrelated subjects, a required statement is missing, a figure is
+heavily hand‑drawn and it's ambiguous whether to redraw or crop it, or the book's niveau/matière
+has no match in `niveaux-matieres.json` (§8B). Cover offer defaults to `خطوة بخطوة`.
 
 ---
 

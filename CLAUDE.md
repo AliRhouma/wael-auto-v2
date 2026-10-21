@@ -16,6 +16,11 @@ Batch-convert scanned educational PDFs into WaelDocuments-branded, print-ready A
 5. Render + verify with tools/wael/render.py → fix overflow, re-render until overlap=False on every page.
 6. Deliver PDF (authoritative) + HTML in output/<doc>/.
 
+## Books
+For any book ("generate me a book for this folder"), follow BOOK-GENERATION-GUIDE.md end to end.
+Page 1 is always the image cover (guide §8B): template `Book Cover.png`, niveau + matière from
+`niveaux-matieres.json`, offer logo from `logos/`, built by tools/wael/cover/build_cover.py.
+
 ## Batch rule
 "Do the next document(s)" = process input/ PDFs with no matching output/<doc>/ folder yet, in filename order. Never redo a finished one.
 

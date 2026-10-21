@@ -2,7 +2,7 @@
 """Assemble the Wael Academy book: head + cover + TOC + chapter SECTIONS + fragments.
 - Each chapter is wrapped in <section class="chapter"> so it starts on a FRESH page.
 - {{svg:ID}} tokens in fragments are inlined from circuits/ID.svg (edit one circuit, rebuild).
-- Cover/subject come from book.config.json.
+- Subject comes from book.config.json; the cover is a separate image page (see "cover" key).
 Re-runnable: fill fragments / edit circuits, then re-run. Missing fragments are skipped."""
 import json, re
 from pathlib import Path
@@ -44,7 +44,11 @@ def main():
     hp=(BOOK/"assets"/"book-head.html")
     if not hp.exists(): hp=BOOK/"book-head.html"
     head=hp.read_text(encoding="utf-8").replace("{{SUBJECT}}", esc(cfg.get("subject","")))
-    parts=[head, cover(), toc()]
+    # footer offer logo: logos/<footer_offre>.png, else the cover's offer, else Bronze
+    head=head.replace("{{OFFRE}}", esc(cfg.get("footer_offre") or cfg.get("cover_offre") or "Bronze"))
+    # "cover": "image" (default) -> the full-page Wael cover is rendered by tools/wael/cover/build_cover.py
+    # and prepended to the PDF; "html" -> legacy text title page inside the flow.
+    parts=[head]+([cover()] if cfg.get("cover")=="html" else [])+[toc()]
     prev=None; open_sec=False; missing=[]; inc=[]
     for m in man:
         if m["chapter"]!=prev:
