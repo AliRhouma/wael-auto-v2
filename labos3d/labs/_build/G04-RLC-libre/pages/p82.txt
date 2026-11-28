@@ -1,0 +1,52 @@
+82
+Evolution de systèmes  Oscillations électriques libres
+des électrons, ce qui explique l’augmentation progressive et
+non brusque de la valeur absolue de i.
+ Entre  t1 = T/4 et  t2 = T/2 (Fig.4.b)
+À
+t1 = T/4, bien que i soit maximale en valeur absolue, le
+courant n’a plus de raison d’être car le condensateur est
+complètement déchargé, c’est-à-dire il n’y a plus de d.d.p.
+entre ses armatures A et B. Pourtant, i ne va pas s’annuler à
+l’instant même, et  ce  toujours à  cause  de  la f.e.m  auto-
+induite                   qui va contraindre le courant à circuler encore
+dans le même sens, ce qui fait apparaitre simultanément et
+progressivement sur l’armature A du condensateur une charge
++q < 0 et sur l’armature B une charge - q>0.
+À t2 = T/2, le courant finit par s’annuler pour être régénéré tout
+de suite, mais dans le sens positif grâce aux charges + Q1<0
+et - Q1>0, maximales en valeur absolue et accumulées
+respectivement sur les armatures A et B du condensateur.
+ Entre t2 = T/2 et t4 = T : l’évolution s’explique de la même
+manière qu’entre to = 0 et t2 =T/2. 
+A l’instant t4 = T, deux charges + Q2 et - Q2, maximales en
+valeur absolue, se trouvent stockées respectivement au niveau
+des armatures A et B comme à to=0, c’est-à-dire la charge + Q2
+est positive.
+ Entre les instants T et 2 T : Tout se passe et s’explique
+comme entre les instants 0 et T pour “voir” s’accumuler
+respectivement sur les armatures A et B les charges + Q3 et
+- Q3 (avec Q3 <0) à l’instant 3T/2 et + Q4 et - Q4 (avec Q4>0)
+à l’instant 2T et ainsi de suite.
+Il reste quand même à expliquer pourquoi Qo>IQ1I>Q2>IQ3I,
+ce qui revient à expliquer la diminution de l’amplitude des
+oscillations de i (Fig5).
+En fait, la résistance totale R du circuit (résistance r de la
+bobine + Ro) s’oppose incessamment à la circulation du
+courant. Par conséquent, elle fait atténuer progressivement la
+valeur de l’intensité du courant jusqu’à l’annuler au bout de
+quelques oscillations. De telles oscillations sont dites amorties. 
+De plus, ces oscillations sont dites libres du fait qu’elles se
+produisent dans le circuit RLC série bien que celui-ci ne soit
+fermé sur aucun générateur. 
+Bien que les exrêmums de q ou de i soient atteints à des
+intervalles de temps successifs égaux, de telles oscillations ne 
+e = - L di
+dt
+Fig.4b : Charge du  condensa-
+teur
+Fig.4c : Décharge du condensa-
+teur dans le dipôle RL
+Fig.4d : Charge du condensateur  
+Fig.5 : L’amplitude des oscillations
+diminue.

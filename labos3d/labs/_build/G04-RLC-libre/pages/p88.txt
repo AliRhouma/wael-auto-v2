@@ -1,0 +1,146 @@
+88
+Evolution de systèmes  Oscillations électriques libres    
+L’étude de l’influence de la résistance R d’un circuit RLC série sur l’amortissement de ses oscillations  nous a
+amené à admettre précédemment que si la résistance R est nulle, les oscillations seront périodiques. C’est ce
+que l’on se propose de montrer dans ce qui suit mais uniquement, par une étude théorique. En fait, l’oscillateur
+LC non amorti est un cas idéal parce qu’il est impossible de le réaliser dans la pratique.
+LES OSCILLATIONS
+ÉLECTRIQUES LIBRES NON AMORTIES
+En fermant un condensateur de capacité C initialement
+chargé sur une bobine supposée purement inductive, on a le
+circuit schématisé dans la figure 12.
+La loi des mailles s’écrit :
+NATURE DES OSCILLATIONS LIBRES NON AMORTIES
+1
+On constate bien que l’équation différentielle établie est
+exactement celle des oscillations libres amorties, mais sans le
+terme           .
+On admet que la solution générale d’une telle équation
+différentielle est de la forme : 
+u
+u
+L di
+dt
+C
+L
++
+=
++
+=
+0
+0
+,
+.
+ ce qui signifie q
+C
+ 
+Or i = dq
+dt
+ 
+ d
+ avec 
+ co
+2
+,
+'
+:
+d où
+q
+dt
+q
+LC
+o
+o
+2
+2
+2
+0
+1
++
+=
+=
+
+
+nstante positive
+ 
+R
+L
+dq
+dt
+Fig.12 :  Schéma du circuit
+q(t)=Q sin(
+t + ).
+ : pulsation des oscil
+m
+o
+o
+
+
+
+lations de la charge q, exprimée 
+       en radians par seconde (rad.s
+Q : amplit
+-1
+m
+).
+ude des oscillations de la charge q, exprimée 
+        en coulombs (C).
+ : phase init
+
+iale de la charge q, exprimée 
+     en radians (rad).
+(t) = t +  : phase à l'instan
+
+
+
+t t, exprimée en radians (rad)
+Vérification de la solution de l’équation différentielle
+ 
+En remplaçant la grandeur charge par son expression
+q(t) = Q sin(
+t + ) dans l'équat
+m
+o
+
+
+ion différentielle 
+d
+ il v
+2q
+dt
+LC
+q
+2
+1
+0
+  
+  ,
++
+=
+ient : d
+ = d Q sin(
+t + )
+ - 
+2
+2
+m
+o
+o
+2
+q
+dt
+dt
+2
+2
+
+
+
+=
+q
+1.1- ÉVOLUTION DE LA CHARGE DU CONDENSATEUR
+ q(t) = Q sin(
+t + ).
+m
+o
+
+

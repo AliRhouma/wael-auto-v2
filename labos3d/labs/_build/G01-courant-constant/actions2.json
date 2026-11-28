@@ -1,0 +1,6 @@
+[
+ {"name":"a_m2","clicks":["[data-m='2']",".sp[data-s='5']","#bK1"],"wait":4000},
+ {"name":"b_m3book","clicks":["#book","[data-m='3']"],"wait":800,"full":true},
+ {"name":"c_m4","clicks":["[data-m='4']","[data-q='0'] .sh","[data-tab=con]"],"wait":800,"full":true},
+ {"name":"d_K2dis","clicks":["#bK2"],"wait":300}
+]

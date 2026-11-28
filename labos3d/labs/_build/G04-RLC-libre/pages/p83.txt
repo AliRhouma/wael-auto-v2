@@ -1,0 +1,28 @@
+83
+Evolution de systèmes  Oscillations électriques libres 
+peuvent être périodiques à cause de la diminution de
+l’amplitude, elles sont dites pseudopériodiques.
+Conclusion
+Un circuit constitué d’un dipôle RL série fermé sur un condensateur
+initialement chargé peut être le siège d’oscillations électriques amorties.
+De telles oscillations qui s’effectuent d’elles mêmes sans intervention de
+l’extérieur sont dites libres.
+Les oscillations libres amorties sont des oscillations  pseudopériodiques
+de pseudopériode T.
+INFLUENCE DE L’AMORTISSEMENT
+2
+Manipulation
+On reprend le montage de la figure 1 et on refait l’expérience
+avec des valeurs différentes de Ro. En suivant l’évolution des
+oscillogrammes uc(t) et uRo(t), on retient ceux de la figure 6
+obtenus avec des valeurs de Ro allant de 100 Ω et 5 kΩ.
+Fig.6a : Ro = 100 Ω
+Fig.6c : Ro = 1000 Ω
+Fig.6b : Ro = 500 Ω
+Fig.6d : Ro = 3 kΩ
+Fig.6f : Ro = 5 kΩ
+Fig.6e : Ro = 4 kΩ
+Questions
+À l’aide des oscillogrammes de la figure 6 :
+1°) Dégager l’influence de la valeur de la résistance sur 
+l’amortissement des oscillations et sur la pseudopériode.

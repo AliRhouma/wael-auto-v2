@@ -1,0 +1,45 @@
+81
+Evolution de systèmes  Oscillations électriques libres    
+6°)  En comparant les maximums de uC(t) ou de uRo(t), montrer
+que les oscillations sont amorties.
+ De telles oscillations, ne pouvant pas être qualifiées comme
+étant périodiques, sont dites pseudopériodiques, pourquoi ?
+7°) Interpréter les oscillations de q(t) et de i(t) dans le circuit
+RLC série.
+Interprétation
+En plaçant le commutateur K dans la position 1, le
+condensateur se charge, la tension à ses bornes devient égale
+à E, donc le chronogramme 1 correspond à uc(t).
+Compte tenu des relations de proportionnalité q = C uc et 
+uRo = Ro i en convention récepteur, les chronogrammes 1 et 2
+traduisent l’évolution au cours du temps respectivement de la
+charge q du condensateur et de l’intensité i du courant qui
+s’établit dans le circuit MKA. La symétrie de ces
+chronogrammes par rapport à l’axe des temps montre que la
+charge q du condensateur et l’intensité i du courant électrique
+varient et changent de signe à des intervalles de temps
+successifs et égaux à T ; c’est-à-dire que q et i prennent au
+cours du temps des valeurs alternativement positives et
+négatives. On dit alors que q et i oscillent au cours du temps.
+Les oscillations de q résultent d’une décharge oscillante du
+condensateur; celles de l’intensité i matérialisent une
+circulation du courant alternativement dans un sens et dans
+l’autre: On dit qu’un tel courant alternatif est un phénomène
+oscillatoire. Ces oscillations s’expliquent comme suit :
+ À to = 0, juste en plaçant le commutateur K dans la position 2,
+uCo= E et la charge du condensateur est  Qo = CE , c’est-à- dire
+à cet instant, les armatures A et B du condensateur portent
+respectivement les charges Qo = CE et - Qo = - CE.
+L’attraction mutuelle de ces charges provoque un déplacement
+d’ensemble d’électrons de B vers A, ce quit fait naître, à travers
+le dipôle RL, un courant d’intensité i circulant dans le sens
+négatif (Fig.3). Mais, contrairement à ce qui se passe dans le
+cas d’un dipôle RC, la valeur absolue de l’intensité i ne passe
+pas instantanément de 0 à sa valeur maximale Im, et ce à
+cause de la f.e.m. auto-induite dans la bobine.
+ Entre to = 0 et  t1 = T/4 (Fig.4a) :
+l’opposition de la force électromotrice auto-induite à la variation
+de l’intensité du courant ralentit le déplacement d’ensemble 
+Fig.3 : Sens positif du courant
+Fig.4a : Décharge du condensateur
+dans le dipôle RL

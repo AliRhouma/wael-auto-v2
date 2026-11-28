@@ -1,0 +1,102 @@
+86
+Evolution de systèmes  Oscillations électriques libres
+- l’énergie électrique 
+- l’énergie magnétique 
+- l’énergie totale du circuit E = EC + EL.
+On passe en mode graphique pour que l’ordinateur affiche sur
+son écran, simultanément et dans un même système d’axes,
+les chronogrammes des énergies EC, EL et E obtenus
+respectivement avec les valeurs 100Ω et 500Ω de Ro (Fig.11a
+et 11b).
+E
+Cu
+C
+C
+= 1
+2
+2
+.
+EL = 1
+2
+2
+2
+L
+R
+u
+o
+Ro
+.
+Fig.11a : Evolution temporelle des
+énergies dans le cas où
+Ro = 100 Ω
+Fig.11b :  Evolution temporelle des
+énergies dans le cas où
+Ro = 500 Ω
+Questions
+A l’aide des chronogrammes des figures 11a et 11b :
+1°)
+Montrer que les zéros et les maxima de l’énergie
+électrostatique EC emmagasinée dans le condensateur ou de
+l’énergie magnétique EL emmagasinée dans la bobine sont atteints
+à des intervalles de temps successifs égaux à la moitié de la
+pseudopériode T.
+2°) Vérifier qu’au cours des oscillations, l’énergie totale E du
+circuit est égale à la somme de l’énergie EC emmagasinée dans le
+condensateur et de l’énergie EL stockée par la bobine.
+3°) Montrer les transformations mutuelles de EC et EL au cours
+des oscillations.
+4°) Préciser l’influence sur la vitesse de diminution de l’énergie
+totale du circuit RLC série. 
+ La vitesse de variation de 
+l’énergie totale d’un système 
+n’est autre que la 
+puissance instantanée p du
+même système :  
+ 
+dE
+dt
+p = dE
+dt
+Interprétation
+ Non conservation de l’énergie totale d’un circuit RLC
+série
+L’énergie totale E du système oscillant (circuit RLC série) à un
+instant donné est la somme de l’énergie électrique EC
+emmagasinée dans le condensateur et de l’énergie
+magnétique EL emmagasinée dans la bobine. Pour étudier son
+évolution au cours du temps, il est commode de déterminer sa
+vitesse de variation qui s’écrit :  
+dE
+dt
+ = d
+dt
+( q
+2C
+ + L
+2
+i ) = q
+C
+dq
+dt
+ + Li di
+dt
+ =
+2
+2
+ i (L di
+dt
+ + q
+C
+)
+Or l'équation différentielle peut s'écrire :  L di
+dt
+ + q
+C
+ + Ri = 0,
+ce qui donne L di
+dt
+ + q
+C
+ = - Ri, d'où  dE
+dt
+= - Ri2

@@ -1,0 +1,39 @@
+84
+Evolution de systèmes  Oscillations électriques libres
+2°) Montrer que le circuit RLC série ne peut osciller librement
+que dans des conditions bien déterminées que l’on précisera.
+3°) Comparer les oscillogrammes des figures 6.d, 6.e et 6.f
+entre eux. En déduire l’influence de Ro sur la durée du retour
+du circuit RLC à son état d’équilibre stable.
+Analyse et Interprétation des résultats
+L’analyse des chronogrammes uC(t) et uRo(t) obtenus avec
+différentes valeurs de Ro montre que :
+- lorsque Ro augmente les oscillations deviennent de plus en
+plus amorties (le nombre totale des oscillations diminue) alors
+que la pseudopériode T augmente légèrement (Fig.6a, 6b, 6c).
+- pour des valeurs élevées de Ro, la difficulté avec laquelle le
+courant circule dans le circuit RLC série ne lui permet plus
+d’atteindre une intensité maximale suffisante pour pouvoir
+recharger le condensateur avant de s’annuler. Par conséquent,
+le circuit RLC série ne peut plus osciller ; il s’agit d’un nouveau
+régime qui consiste en le retour du circuit à son état d’équilibre,
+c’est-à-dire en une simple décharge du condensateur ; celle-ci
+demande une durée aussi longue que la résistance Ro est plus
+grande : un tel régime non oscillatoire est dit apériodique 
+(Fig.6d, 6e, 6f).
+Remarques
+1- Le régime apériodique obtenu avec la valeur élevée la plus
+petite de la résistance totale R du circuit RLC série est connu
+sous le nom du régime critique mais expérimentalement, il est
+difficile de le mettre en évidence.
+2- Du fait que lorsque la résistance totale R du circuit diminue,
+les oscillations libres du circuit RLC série deviennent de moins
+au moins amorties, on peut admettre qu’à la limite, lorsque
+l’amortissement est suffisamment trés faible pour pouvoir le
+supposer nul (absence du résistor  dans le circuit et bobine
+inductive de trés petite résistance interne r), le régime
+pseudopériodique devient périodique (Fig.7) : l’amplitude des
+oscillations ne diminue pratiquement plus. Le circuit RLC
+continue à osciller indéfiniment (l’étude de ce régime fera
+l’objet de la deuxième partie du présent chapitre).
+Fig.7 : Régime périodique

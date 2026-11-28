@@ -1,0 +1,10 @@
+[
+ {"name":"01_init","clicks":[],"wait":1500},
+ {"name":"02_K2closed","clicks":["#bK2"],"wait":2500},
+ {"name":"03_K2open_q","clicks":["#bK2","input[name=q1_0][value='0']","[data-q='0'] .va","[data-q='1'] .sh","[data-tab=con]"],"wait":1200},
+ {"name":"04_m2_charging","clicks":["[data-m='2']",".sp[data-s='5']","#bK1"],"wait":3000},
+ {"name":"05_m2_done","clicks":["[data-tab=tab]"],"wait":5000},
+ {"name":"06_m3_paper","clicks":["[data-m='3']"],"wait":800,"full":true},
+ {"name":"07_m4_q","clicks":["[data-m='4']","[data-q='0'] .sh","[data-tab=con]"],"wait":800,"full":true},
+ {"name":"08_m5_C2","clicks":["[data-m='5']",".cap[data-c='2']","#bK1"],"wait":7000,"full":true}
+]

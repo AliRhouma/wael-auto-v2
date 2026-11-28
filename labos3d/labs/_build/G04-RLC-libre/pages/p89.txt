@@ -1,0 +1,71 @@
+89
+Conclusion
+La charge q du condensateur d’un circuit LC (circuit RLC série non amorti)
+oscille sinusoïdalement au cours du temps avec la pulsation                 .
+Ne  dépendant  que  des  grandeurs  L et C  caractéristiques du circuit, la 
+pulsation des oscillations libres non amorties est qualifiée de pulsation
+propre de l’oscillateur.
+o
+LC
+=
+1
+Evolution de systèmes  Oscillations électriques libres    
+Donc, l'équation différentielle devient : - 
+ 
+d'où q (
+ - 
+ que
+o
+2
+o
+2
+
+
+q
+LC
+q
+LC
+  
+  ,
+)
++
+=
+=
+1
+0
+1
+0
+l que soit q. 
+Donc, 
+ - 
+ ce qui 
+o
+2
+1
+0
+LC
+  ,
+=
+donne : o
+LC
+  
+=
+1
+SIMULATION DES OSCILLATIONS
+Avec un logiciel approprié, on demande à l’ordinateur la solution 
+de l’équation différentielle                        , avec  L = 10 mH,
+C = 100 μF et Qm = 6.10-4 C comme charge initiale du conden-
+sateur par exemple. On obtient alors sur l’écran de l’ordinateur
+la sinusoïde q(t) de la figure 13.          
+d2q
+dt
+LC
+q
+2
+1
+0
++
+=
+ 
+ 
+Fig.13

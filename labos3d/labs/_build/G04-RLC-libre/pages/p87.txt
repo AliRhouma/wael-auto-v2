@@ -1,0 +1,38 @@
+87
+Evolution de systèmes  Oscillations électriques libres    
+L’énergie totale emmagasinée dans le circuit RLC série
+diminue au cours du temps, elle est transformée
+progressivement  en énergie thermique par effet Joule.
+Cette dissipation est d’autant plus rapide que la résistance est
+plus grande. En conséquence, on dit qu’un circuit RLC série en
+régime libre est un système non conservatif.
+ Transformations mutuelles des énergies électrique et
+magnétique.
+Au cours de la décharge du condensateur qui se produit entre
+to = nT et t1 = nT + T/4 ,l’énergie EC qui y est stockée diminue
+car IqI diminue, tandis que l’énergie EL emmagasinée par la
+bobine augmente car I i I augmente.
+D’après la loi de conservation de l’énergie, cela ne s’explique
+que par une transformation d’énergie électrostatique EC en
+énergie mégnétique EL.
+Entre t2 = nT + T/4 et t2 = nT + T/2, L’énergie électrostatique  EC
+augmente tandis que l’énergie magnétique EL diminue parce
+que IqI augmente et IiI diminue, ce qui s’explique par une
+transformation 
+de 
+l’énergie 
+magnétique 
+en 
+énergie
+électrostatique et ainsi de suite.
+Donc, il y a au cours des oscillations pseudopériodique des
+transformations mutuelles d’énergie électrostatique et
+d’énergie magnétique. Mais, à cause de la résistance R du
+circuit, les transformations mutuelles ne sont pas intégrales. En
+fait, à chaque transfert d’énergie du condensateur à la bobine
+et inversement, une partie est transférée par chaleur au milieu
+extérieur jusqu’à dissipation totale. Par conséquent, le nombre
+de ces transformations mutuelles devient limité, ce qui explique
+l’amortissement des oscillations libres du circuit RLC série et
+leur cessation quand l’énergie totale E est transformée
+complètement en énergie thermique.

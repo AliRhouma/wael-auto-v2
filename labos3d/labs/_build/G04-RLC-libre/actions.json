@@ -1,0 +1,6 @@
+[{"name":"0init","clicks":[],"wait":1500},
+ {"name":"1charge","clicks":["[data-k='1']"],"wait":1500},
+ {"name":"2dis","clicks":["[data-k='2']"],"wait":1600},
+ {"name":"3dis_later","clicks":[],"wait":2300},
+ {"name":"4mes","clicks":["[data-tab='mes']"],"wait":4000},
+ {"name":"5sheet","clicks":[],"wait":3000,"full":true}]

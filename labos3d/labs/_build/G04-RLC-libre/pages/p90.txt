@@ -1,0 +1,41 @@
+90
+On vient de voir que dans l’expression de q(t), ωo ne dépend
+que de L et de C. Qu’en est-il quant à la valeur de l’amplitude
+des oscillations de la charge q ainsi qu’à la valeur de sa phase
+initiale ?
+En réalisant une deuxième simulation des oscillations de q
+avec les mêmes choix des valeurs de L et de C, mais en
+remplacant la valeur Qm = 6.10-4 C par la valeur Q’m = 9.10-4 C,
+on obtient, en plus du premier chronogramme de la figure 13,
+un deuxième chronogramme dans le même système d’axes
+(Fig.14). 
+Evolution de systèmes  Oscillations électriques libres
+Questions
+1°) A l’aide du chronogramme de la figure 13, calculer la période
+To des oscillations libres non amorties de la charge q.
+En déduire la valeur de la fréquence propre No de l’oscillateur.
+2°) Vérifier avec les valeurs de L et de C utilisées pour simuler
+les oscillations de q(t) que la période propre de l’oscillateur RLC
+série non amortie s’exprime : To = 2 LC
+Remarque
+Compte tenu du fait que les ordres de grandeur des capacités
+et des inductances sont les mêmes que ceux de L = 10 mH et
+C = 100 μF utilisées pour réaliser la simulation précédente, la
+valeur obtenue pour To (réponse à la question n°1 ci-dessus :
+To = 6,28 ms) montre que l’oscillateur RLC série non amorti a
+une période propre  très inférieure à la seconde.
+La pulsation ωo étant propre à l’oscillateur, la période des
+oscillations              est appelée période propre.
+De même, la fréquence des oscillations               est appelée
+fréquence propre des oscillations.
+To = 2
+o
+ 
+No =
+1
+2 LC
+No = 1
+To
+ To = 2 LC
+1.2- PÉRIODE ET FRÉQUENCE DES OSCILLATIONS
+1.3- AMPLITUDE ET PHASE INITIALE DES OSCILLATIONS

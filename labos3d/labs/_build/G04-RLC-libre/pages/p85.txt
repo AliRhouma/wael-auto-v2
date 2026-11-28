@@ -1,0 +1,83 @@
+85
+Evolution de systèmes  Oscillations électriques libres    
+Conclusion
+Un circuit RLC série fermé, avec le condensateur initialement chargé, ne
+peut osciller librement que lorsque l’amortissement  est faible.
+Plus la résistance du circuit est grande, plus la pseudopériode est grande
+et plus le retour de l’oscillateur à son état d’équilibre est rapide. Avec des
+valeurs élevées de R, le régime n’est plus oscillatoire, il est apériodique
+ÉQUATION DIFFÉRENTIELLE RÉGISSANT L’ÉVOLUTION
+D’UN CIRCUIT RLC SÉRIE EN RÉGIME LIBRE
+3
+Fig.8 :  Schéma du circuit RLC série
+L'application de la loi des mailles au circuit de la figure 8 
+permet d'écrire :
+u +u +
+C
+b u
+ = 0, ce qui signifie q
+C
+ + (ri + L di
+dt
+)
+Ro
+ + R i = 0. 
+D'où : L di
+dt
+ + (r + R )i + q
+C
+= 
+o
+o
+0. (1)
+Or, i = dq
+dt
+ Donc, (1) s'écrit :
+L d2
+.
+q
+q
+dt
+ + (r + R ) dq
+dt
+ + q
+C
+ = 0
+d
+  ou bien  
+2
+o
+2
+dt
+ + r + R
+L
+dq
+dt
+  + 1
+LC
+q = 0.
+2
+o
+ÉNERGIE TOTALE D’UN OSCILLATEUR RLC SÉRIE
+4
+Manipulation
+On reprend le montage de la figure 1 et on remplace
+l’oscilloscope par une interface d’acquisition numérique de
+données (console VTT par exemple).
+On fixe Ro à la valeur 100 Ω et on règle les paramètres
+d’acquisition de l’interface pour que, après avoir chargé le
+condensateur, la fermeture du circuit RLC série déclenche
+l’acquisition des mesures. Sur l’écran de l’ordinateur,
+s’affichent les deux courbes de tension uC(t) et uRo(t) qu’on
+enregistre en vue de les exploiter plus loin. Ces deux courbes
+sont reproduites sur la figure 9.
+En réalisant de nouveau la même expérience avec Ro = 500 Ω,
+on obtient les deux courbes reproduites sur la figure10.
+A l’aide d’un logiciel tableur-grapheur (il doit être installé au
+préalable dans l’ordinateur utilisé), on calcule :
+Fig.9 : Evolution temporelle de 
+uC et uRo dans le cas où
+Ro = 100 Ω
+Fig.10 : Evolution temporelle de 
+uC et uRo dans le cas où 
+Ro = 500 Ω

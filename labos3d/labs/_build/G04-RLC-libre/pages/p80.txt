@@ -1,0 +1,44 @@
+80
+Manipulation
+Avec un générateur de tension idéal de f.e.m. E = 5 V, un
+condensateur de capacité C = 0,5 μF, un résistor de résistance
+Ro réglable, une bobine d’inductance L =1 H et de résistance 
+r = 12,5 Ω et un commutateur K, on réalise le montage de la
+figure 1. 
+On fixe Ro à 100 Ω.
+On réalise les branchements et les réglages indispensables à
+la visualisation de la tension uc = uBM aux bornes du
+condensateur sur la voie Y1 et la tension uRo = uAM aux bornes
+du résistor sur la voie Y2 d’un oscilloscope à mémoire (Fig.2).
+On charge le condensateur en plaçant le commutateur K sur
+la position 1. En basculant le commutateur K sur la position.2,
+les chronogrammes 1 et 2 de la figure 2 apparaissent sur
+l’écran de l’oscilloscope.
+OSCILLATIONS
+ÉLECTRIQUES LIBRES AMORTIES
+Dans les chapitres précédents, en plus de la mise en évidence expérimentale des propriétés des 
+condensateurs et des bobines, on a étudié entre autres la décharge d’un condensateur. Que se passera-t-il si l’on
+décharge le condensateur dans une bobine sachant que celle-ci emmagasine aussi de l’énergie?
+Evolution de systèmes  Oscillations électriques libres    
+Fig.1 : Montage de charge et de 
+décharge d’un condensa-
+teur dans une bobine
+PRODUCTION D’OSCILLATIONS LIBRES AMORTIES
+1
+Fig. 2 : Oscillogrammes 1 et 2
+Questions
+1°) Décrire la forme du chronogramme visualié lorsque le 
+commutateur K est en position 1. 
+2°) Montrer que le chronogramme 1 de la figure 2 correspond à
+la tension uc et qu’il traduit l’évolution, au cours du temps, de la
+charge q du condensateur.
+3°) Montrer que le chronogramme 2 de la figure 2 traduit 
+l’évolution au cours du temps de l’intensité i du courant électrique
+qui s’établit dans le circuit MKA.
+4°)  Tels quels, les chronogrammes 1 et 2 traduisent des
+oscillations de q et de i au cours du temps. 
+Préciser la signification de cette affirmation.
+ De telles oscillations électriques sont dites amorties,
+pourquoi ?
+5°) Comparer les intervalles de temps T séparant les maximums
+ou minimums successifs de uc et de uRo.
